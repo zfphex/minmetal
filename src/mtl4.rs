@@ -4223,6 +4223,27 @@ impl M4RenderCommandEncoder {
         }
     }
 
+    pub fn draw_primitives_instanced(
+        &self,
+        primitive_type: PrimitiveType,
+        vertex_start: usize,
+        vertex_count: usize,
+        instance_count: usize,
+    ) {
+        unsafe {
+            let f: unsafe extern "C" fn(id, SEL, usize, usize, usize, usize) =
+                transmute(objc_msgSend as *const c_void);
+            f(
+                self.raw,
+                sel!(b"drawPrimitives:vertexStart:vertexCount:instanceCount:\0"),
+                primitive_type as usize,
+                vertex_start,
+                vertex_count,
+                instance_count,
+            );
+        }
+    }
+
     pub fn draw_indexed_primitives(
         &self,
         primitive_type: PrimitiveType,
